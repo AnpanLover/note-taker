@@ -1,12 +1,12 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Path
 from datetime import date
-from uuid import UUID, uuid4
+# from uuid import UUID, uuid4
 from pydantic import BaseModel
 
 app = FastAPI()
 
 class Note(BaseModel):
-    note_id: UUID
+    note_id: int
     title: str | None = None
     content: str | None = None
     date_created: date
@@ -14,15 +14,28 @@ class Note(BaseModel):
     archived: bool = False
 
 fake_db: list = [
-    Note(note_id=uuid4(), title="Hello World", date_created=date.today()),
-    Note(note_id=uuid4(), title="Egg", date_created=date(2026,10,5))
+    Note(note_id=1, title="Hello World", date_created=date.today()),
+    Note(note_id=2, title="Egg", date_created=date(2026,10,5))
 ]
 
 @app.get("/")
 async def root():
+    return "Home Page"
+
+@app.get("/notes/")
+async def get_all_notes():
     return fake_db
 
-@app.post("/")
+@app.get("/notes/{note_id}")
+async def get_specific_note(note_id: int = Path(ge=1)):
+    return fake_db[note_id-1]
+
+@app.post("/notes/")
 async def create_new_note(note: Note):
     fake_db.append(note)
     return {"note": note}
+
+@app.delete("/notes/{note_id}")
+async def delete_note(note_id: int = Path(ge=1, le=len(fake_db))):
+    fake_db.pop(note_id-1)
+    return fake_db
