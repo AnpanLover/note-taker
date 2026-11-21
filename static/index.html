@@ -3,9 +3,46 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Document</title>
+	<title>Note Taker</title>
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
-	<p>Nothing here</p>
+    <div>
+        <h1 class="text-3xl text-blue-500 font-bold">Note Taker</h1>
+        <p class="text-base italic">Take your note in the website</p>
+        <div id='output'>Loading...</div>
+        <button onclick="loadData()" class="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white transition-colors hover:bg-blue-700 active:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+            Click to reload
+        </button>
+    </div>
+
+    <script>
+    async function loadData() {
+      const container = document.getElementById('output');
+
+      alert("running");
+
+      try {
+        const response = await fetch('http://localhost:8000/notes/');
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log(data);
+
+        if (Array.isArray(data)) {
+          container.innerHTML = data.map(item =>`<p id="output" class="text-lg text-green-600 font-bold">Name: ${ item.title }</p>`
+          ).join('');
+        } else {
+          container.innerHTML = `<p id="output" class="text-lg text-green-600 font-bold">Name: ${ data.title }</p>`
+        }
+
+      } catch (error) {
+        container.textContent = `Failed to load data: ${error.message}`;
+      }
+    }
+    </script>
 </body>
 </html>
