@@ -233,3 +233,6 @@ lerna-debug.log*
 
 # Optional package-lock (Uncomment ONLY if building a public library that should not lock deps)
 # package-lock.json
+
+# pyrightconfig
+pyrightconfig.json
