@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.blue-header {
+    @apply text-3xl text-blue-500 font-bold;
+}

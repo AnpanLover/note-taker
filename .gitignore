@@ -236,3 +236,9 @@ lerna-debug.log*
 
 # pyrightconfig
 pyrightconfig.json
+
+# zed
+.zed
+
+# random command line testing at development
+command.txt
