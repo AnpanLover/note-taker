@@ -9,4 +9,4 @@ a card-based note taking website
 
 **Type:** Practice
 
-**Tech:** Python, FastAPI, HTML, CSS Tailwind
+**Tech:** Python, FastAPI, HTML, Pico CSS

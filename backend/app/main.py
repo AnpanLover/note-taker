@@ -52,6 +52,6 @@ async def create_new_note(note: Note):
 
 
 @app.delete("/notes/{note_id}")
-async def delete_note(note_id: Annotated[int, Path(ge=1, le=len(fake_db))] ):
-    fake_db.pop(note_id - 1)
+async def delete_note(note_id: Annotated[int, Path(ge=1, le=len(fake_db))]):
+    del fake_db[note_id - 1]
     return fake_db
