@@ -25,4 +25,3 @@ async function loadData() {
 
 
 // Main
-loadData();
