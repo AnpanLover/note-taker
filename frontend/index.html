@@ -8,87 +8,90 @@
         <!--google icon-->
         <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
         />
+        <!--Oat css CDN-->
         <link
             rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.grey.min.css"
+            href="https://unpkg.com/@knadh/oat/oat.min.css"
         />
+        <script src="https://unpkg.com/@knadh/oat/oat.min.js" defer></script>
         <link rel="stylesheet" href="css/style.css" />
     </head>
     <body>
-        <header class="container-fluid">
+        <header>
             <h1>Note Taker</h1>
+            <hr class="top" />
             <nav>
-                <ul>
-                    <li>Active Note counted: 5</li>
-                </ul>
-                <ul>
-                    <li>
-                        <button
-                            type="button"
-                            popovertarget="filter-popover"
-                            class="secondary"
-                        >
+                <div class="hstack justify-end">
+                    <p>Active Note counted: 5</p>
+                    <ot-dropdown>
+                        <button popovertarget="filter-popover" class="ghost">
                             Filters
+                            <span class="material-symbols-outlined"
+                                >filter_alt</span
+                            >
                         </button>
-                    </li>
-                    <li>
-                        <details class="dropdown">
-                            <summary>Filters</summary>
-                            <ul dir="ltr">
-                                <li><strong>Hide Notes</strong></li>
-                                <li><input type="checkbox" /> Hide Archived</li>
-                                <li><input type="checkbox" /> Hide Pinned</li>
-                                <li>
-                                    <input type="checkbox" /> Hide Regular Notes
-                                </li>
-                                <li><strong>Date Range</strong></li>
-                                <li>From<input type="date" /></li>
-                                <li>To<input type="date" /></li>
-                                <li><button type="submit">Apply</button></li>
-                            </ul>
-                        </details>
-                    </li>
-                </ul>
 
-                <div id="filter-popover" popover>
-                        <h4>Hide Notes</h4>
-                        <label><input type="checkbox" /> Hide Archived</label>
-                        <label><input type="checkbox" /> Hide Pinned</label>
-                        <label><input type="checkbox" /> Hide Regular Note</label>
-                        <hr>
-                        <h4>Date Range</h4>
-                        <label>From<input type="date" /></label>
-                        <label>To<input type="date" /></label>
-                        <button type="submit">Apply</button>
+                        <article class="card" popover id="filter-popover">
+                            <h4>Hide Notes</h4>
+
+                            <fieldset class="vstack">
+                                <label>
+                                    <input type="checkbox" />
+                                    Hide Archived
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" />
+                                    Hide Pinned
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" />
+                                    Hide Regular Notes
+                                </label>
+                            </fieldset>
+                            <h4>Date Range</h4>
+
+                            <fieldset class="vstack">
+                                <label>
+                                    From
+                                    <input type="date" />
+                                </label>
+
+                                <label>
+                                    To
+                                    <input type="date" />
+                                </label>
+                            </fieldset>
+                        </article>
+                    </ot-dropdown>
                 </div>
             </nav>
+            <hr class="top" />
         </header>
 
         <main>
-            <div class="container">
-                <article>
+            <div class="card-grid">
+                <article class="card">
                     <div>
                         <header>
                             <h3>Placeholder Text</h3>
                         </header>
-                        Morning sunlight broke through the quiet mist, casting
-                        long shadows across the empty street. A gentle breeze
-                        stirred the treetops, scattering dry leaves along the
-                        damp stone walkway. From a nearby garden, the sharp
-                        aroma of damp earth and fresh pine filled the cool
-                        morning air. A stray cat darted swiftly between two
-                        parked cars, disappearing into the shadows of an alley.
-                        Further down the block, the dull rumble of an early.
+                        <span class="line-clamp">
+                            Morning sunlight broke through the quiet mist,
+                            casting long shadows across the empty street. A
+                            gentle breeze
+                        </span>
                     </div>
                 </article>
-                <article>
+                <article class="card">
                     <div>
                         <header>
                             <h3>Placeholder Text</h3>
                         </header>
-                        <p>
+                        <span class="line-clamp">
                             Morning sunlight broke through the quiet mist,
                             casting long shadows across the empty street. A
                             gentle breeze stirred the treetops, scattering dry
@@ -108,15 +111,15 @@
                             patiently for the familiar click of unlocking doors.
                             Within minutes, the stillness dissolved entirely,
                             swept away by the steady pulse of morning life.
-                        </p>
+                        </span>
                     </div>
                 </article>
-                <article>
+                <article class="card">
                     <div>
                         <header>
                             <h3>Placeholder Text</h3>
                         </header>
-                        <p>
+                        <span class="line-clamp">
                             Morning sunlight broke through the quiet mist,
                             casting long shadows across the empty street. A
                             gentle breeze stirred the treetops, scattering dry
@@ -136,15 +139,15 @@
                             patiently for the familiar click of unlocking doors.
                             Within minutes, the stillness dissolved entirely,
                             swept away by the steady pulse of morning life.
-                        </p>
+                        </span>
                     </div>
                 </article>
-                <article>
+                <article class="card">
                     <div>
                         <header>
                             <h3>Placeholder Text</h3>
                         </header>
-                        <p>
+                        <span class="line-clamp">
                             Morning sunlight broke through the quiet mist,
                             casting long shadows across the empty street. A
                             gentle breeze stirred the treetops, scattering dry
@@ -164,40 +167,25 @@
                             patiently for the familiar click of unlocking doors.
                             Within minutes, the stillness dissolved entirely,
                             swept away by the steady pulse of morning life.
-                        </p>
+                        </span>
                     </div>
                 </article>
-                <article>
+                <article class="card">
                     <div>
                         <header>
                             <h3>Placeholder Text</h3>
                         </header>
-                        <p>
+                        <span class="line-clamp">
                             Morning sunlight broke through the quiet mist,
-                            casting long shadows across the empty street. A
-                            gentle breeze stirred the treetops, scattering dry
-                            leaves along the damp stone walkway. From a nearby
-                            garden, the sharp aroma of damp earth and fresh pine
-                            filled the cool morning air. A stray cat darted
-                            swiftly between two parked cars, disappearing into
-                            the shadows of an alley. Further down the block, the
-                            dull rumble of an early delivery truck signaled the
-                            start of another day. Windows flickered to life one
-                            by one as kitchen lights revealed early risers
-                            brewing fresh coffee. Somewhere overhead, a flock of
-                            migrating birds cut a sharp V-shape across the pale
-                            gray sky. The town was slowly shaking off the chill
-                            of the night, trading silence for the rhythmic hum
-                            of routine. Every closed storefront seemed to wait
-                            patiently for the familiar click of unlocking doors.
-                            Within minutes, the stillness dissolved entirely,
-                            swept away by the steady pulse of morning life.
-                        </p>
+                            casting long shadows across the
+                        </span>
                     </div>
                 </article>
             </div>
             <button class="add-note">
-                <span class="material-symbols-outlined">add</span>
+                <span class="material-symbols-outlined" style="font-size: 2rem"
+                    >add</span
+                >
             </button>
         </main>
     </body>

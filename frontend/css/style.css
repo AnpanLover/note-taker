@@ -1,15 +1,43 @@
 .add-note {
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    width: 4rem;
-    height: 4rem;
+    bottom: 2.5rem;
+    right: 2.5rem;
+    width: 5rem;
+    height: 5rem;
+    font-size: 2rem;
 }
 
 .material-symbols-outlined {
   font-variation-settings:
   'FILL' 0,
-  'wght' 700,
+  'wght' 400,
   'GRAD' 0,
-  'opsz' 24
+  'opsz' 20
+}
+
+hr.top {
+    margin: 0px;
+}
+
+/*card grid column*/
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pico-spacing, 1rem);
+}
+
+@media (min-width: 1000px) {
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--pico-spacing, 1rem);
+    }
+}
+
+.line-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+  word-break: break-word;
 }
