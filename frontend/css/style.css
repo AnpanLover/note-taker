@@ -1,10 +1,26 @@
-.add-note {
+.site-header {
+    padding: 1.5rem 2rem 0rem;
+    border-bottom: 1px solid var(--secondary);
+}
+
+.sticky-nav {
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--background);
+    border-bottom: 1px solid var(--secondary);
+}
+
+.add-btn {
     position: fixed;
+    z-index: 100;
     bottom: 2.5rem;
     right: 2.5rem;
     width: 5rem;
     height: 5rem;
     font-size: 2rem;
+    border-radius: 25%;
 }
 
 .material-symbols-outlined {
@@ -13,10 +29,6 @@
   'wght' 400,
   'GRAD' 0,
   'opsz' 20
-}
-
-hr.top {
-    margin: 0px;
 }
 
 /*card grid column*/
@@ -40,4 +52,26 @@ hr.top {
   -webkit-line-clamp: 7;
   overflow: hidden;
   word-break: break-word;
+}
+
+.container {
+    padding: 1rem 2rem;
+}
+
+.modal {
+    margin: 0;
+    padding: 1rem;
+}
+
+.modal button {
+    width: 4em;
+    height: 4em;
+}
+
+.title-input {
+
+}
+
+.content-input {
+    resize: none;
 }

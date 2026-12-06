@@ -19,61 +19,60 @@
         <link rel="stylesheet" href="css/style.css" />
     </head>
     <body>
-        <header>
-            <h1>Note Taker</h1>
-            <hr class="top" />
-            <nav>
-                <div class="hstack justify-end">
-                    <p>Active Note counted: 5</p>
-                    <ot-dropdown>
-                        <button popovertarget="filter-popover" class="ghost">
-                            Filters
-                            <span class="material-symbols-outlined"
-                                >filter_alt</span
-                            >
-                        </button>
-
-                        <article class="card" popover id="filter-popover">
-                            <h4>Hide Notes</h4>
-
-                            <fieldset class="vstack">
-                                <label>
-                                    <input type="checkbox" />
-                                    Hide Archived
-                                </label>
-
-                                <label>
-                                    <input type="checkbox" />
-                                    Hide Pinned
-                                </label>
-
-                                <label>
-                                    <input type="checkbox" />
-                                    Hide Regular Notes
-                                </label>
-                            </fieldset>
-                            <h4>Date Range</h4>
-
-                            <fieldset class="vstack">
-                                <label>
-                                    From
-                                    <input type="date" />
-                                </label>
-
-                                <label>
-                                    To
-                                    <input type="date" />
-                                </label>
-                            </fieldset>
-                        </article>
-                    </ot-dropdown>
-                </div>
-            </nav>
-            <hr class="top" />
+        <header class="site-header">
+                <h1>Note Taker</h1>
         </header>
 
+        <nav class="sticky-nav">
+            <div class="hstack justify-end">
+                <p>Active Note counted: 5</p>
+                <ot-dropdown>
+                    <button popovertarget="filter-popover" class="ghost">
+                        Filters
+                        <span class="material-symbols-outlined"
+                            >filter_alt</span
+                        >
+                    </button>
+
+                    <article class="card" popover id="filter-popover">
+                        <h4>Hide Notes</h4>
+
+                        <fieldset class="vstack">
+                            <label>
+                                <input type="checkbox" />
+                                Hide Archived
+                            </label>
+
+                            <label>
+                                <input type="checkbox" />
+                                Hide Pinned
+                            </label>
+
+                            <label>
+                                <input type="checkbox" />
+                                Hide Regular Notes
+                            </label>
+                        </fieldset>
+                        <h4>Date Range</h4>
+
+                        <fieldset class="vstack">
+                            <label>
+                                From
+                                <input type="date" />
+                            </label>
+
+                            <label>
+                                To
+                                <input type="date" />
+                            </label>
+                        </fieldset>
+                    </article>
+                </ot-dropdown>
+            </div>
+        </nav>
+
         <main>
-            <div class="card-grid">
+            <div class="card-grid container">
                 <article class="card">
                     <div>
                         <header>
@@ -181,12 +180,73 @@
                         </span>
                     </div>
                 </article>
+                <article class="card">
+                    <div>
+                        <header>
+                            <h3>Placeholder Text</h3>
+                        </header>
+                        <span class="line-clamp">
+                            Morning sunlight broke through the quiet mist,
+                            casting long shadows across the empty street. A
+                            gentle breeze stirred the treetops, scattering dry
+                            leaves along the damp stone walkway. From a nearby
+                            garden, the sharp aroma of damp earth and fresh pine
+                            filled the cool morning air. A stray cat darted
+                            swiftly between two parked cars, disappearing into
+                            the shadows of an alley. Further down the block, the
+                            dull rumble of an early delivery truck signaled the
+                            start of another day. Windows flickered to life one
+                            by one as kitchen lights revealed early risers
+                            brewing fresh coffee. Somewhere overhead, a flock of
+                            migrating birds cut a sharp V-shape across the pale
+                            gray sky. The town was slowly shaking off the chill
+                            of the night, trading silence for the rhythmic hum
+                            of routine. Every closed storefront seemed to wait
+                            patiently for the familiar click of unlocking doors.
+                            Within minutes, the stillness dissolved entirely,
+                            swept away by the steady pulse of morning life.
+                        </span>
+                    </div>
+                </article>
+
             </div>
-            <button class="add-note">
-                <span class="material-symbols-outlined" style="font-size: 2rem"
-                    >add</span
-                >
+            <!--button & modal-->
+            <button class="add-btn" type="button" commandfor="new-note" command="show-modal">
+                <span class="material-symbols-outlined" style="font-size: 2rem;"
+                    >add</span>
             </button>
+
+            <dialog id="new-note" closedby="any" style="width: 70%; height: auto;">
+              <form method="dialog" class="row modal">
+                  <main class="col-11 vstack">
+                      <input
+                          type="text"
+                          placeholder="Title..."
+                          class="title-input"
+                      >
+                      <textarea
+                          placeholder="Content..."
+                          class="content-input"
+                      ></textarea>
+                  </main>
+                  <aside class="col-1 vstack">
+                      <!-- Pin button -->
+                      <button title="Pin note" data-variant="secondary">
+                          <span class="material-symbols-outlined">
+                          keep
+                          </span>
+                      </button>
+                      <!-- Save button -->
+                      <button title="Save note">
+                          <span class="material-symbols-outlined">
+                          save
+                          </span>
+                      </button>
+                  </aside>
+              </form>
+            </dialog>
+
         </main>
+
     </body>
 </html>
