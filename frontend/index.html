@@ -23,52 +23,51 @@
                 <h1>Note Taker</h1>
         </header>
 
-        <nav class="sticky-nav">
-            <div class="hstack justify-end">
-                <p>Active Note counted: 5</p>
-                <ot-dropdown>
-                    <button popovertarget="filter-popover" class="ghost">
-                        Filters
-                        <span class="material-symbols-outlined"
-                            >filter_alt</span
-                        >
-                    </button>
+        <nav class="sticky-nav hstack justify-between">
+            <p>Active Note counted: 5</p>
+            <ot-dropdown>
 
-                    <article class="card" popover id="filter-popover">
-                        <h4>Hide Notes</h4>
+                <button popovertarget="filter-popover" class="ghost">
+                    Filters
+                    <span class="material-symbols-outlined"
+                        >filter_alt</span
+                    >
+                </button>
 
-                        <fieldset class="vstack">
-                            <label>
-                                <input type="checkbox" />
-                                Hide Archived
-                            </label>
+                <article class="card" popover id="filter-popover">
+                    <h4>Hide Notes</h4>
 
-                            <label>
-                                <input type="checkbox" />
-                                Hide Pinned
-                            </label>
+                    <fieldset class="vstack">
+                        <label>
+                            <input type="checkbox" />
+                            Hide Archived
+                        </label>
 
-                            <label>
-                                <input type="checkbox" />
-                                Hide Regular Notes
-                            </label>
-                        </fieldset>
-                        <h4>Date Range</h4>
+                        <label>
+                            <input type="checkbox" />
+                            Hide Pinned
+                        </label>
 
-                        <fieldset class="vstack">
-                            <label>
-                                From
-                                <input type="date" />
-                            </label>
+                        <label>
+                            <input type="checkbox" />
+                            Hide Regular Notes
+                        </label>
+                    </fieldset>
+                    <h4>Date Range</h4>
 
-                            <label>
-                                To
-                                <input type="date" />
-                            </label>
-                        </fieldset>
-                    </article>
-                </ot-dropdown>
-            </div>
+                    <fieldset class="vstack">
+                        <label>
+                            From
+                            <input type="date" />
+                        </label>
+
+                        <label>
+                            To
+                            <input type="date" />
+                        </label>
+                    </fieldset>
+                </article>
+            </ot-dropdown>
         </nav>
 
         <main>
