@@ -62,6 +62,9 @@
     margin: 0;
     padding: 1rem;
     height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 0fr;
+    gap: var(--gap-1, 1rem);
 }
 
 .modal button {
@@ -84,6 +87,6 @@
 }
 
 .v-divider {
-    padding-left: 22px;
+    padding-left: var(--space-4);
     border-left: 1px solid var(--secondary);
 }
