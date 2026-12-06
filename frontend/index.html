@@ -210,38 +210,51 @@
                 </article>
 
             </div>
-            <!--button & modal-->
+            <!--add button-->
             <button class="add-btn" type="button" commandfor="new-note" command="show-modal">
                 <span class="material-symbols-outlined" style="font-size: 2rem;"
                     >add</span>
             </button>
 
-            <dialog id="new-note" closedby="any" style="width: 70%; height: auto;">
+            <!--create new note modal-->
+            <dialog id="new-note" closedby="any" style="width: 80%; height: auto;">
               <form method="dialog" class="row modal">
-                  <main class="col-11 vstack">
+                  <main class="col-11 vstack" style="padding-top: 0;">
                       <input
                           type="text"
                           placeholder="Title..."
                           class="title-input"
+                          maxlength="100"
+                          required
                       >
                       <textarea
                           placeholder="Content..."
                           class="content-input"
                       ></textarea>
                   </main>
-                  <aside class="col-1 vstack">
-                      <!-- Pin button -->
-                      <button title="Pin note" data-variant="secondary">
-                          <span class="material-symbols-outlined">
-                          keep
-                          </span>
-                      </button>
-                      <!-- Save button -->
-                      <button title="Save note">
-                          <span class="material-symbols-outlined">
-                          save
-                          </span>
-                      </button>
+                  <aside class="col-1 col-end vstack items-center justify-between v-divider">
+                      <div class="vstack">
+                          <!-- Pin button -->
+                          <button title="Pin" data-variant="secondary">
+                              <span class="material-symbols-outlined">
+                              keep
+                              </span>
+                          </button>
+                          <!-- Archive button -->
+                          <button title="Archive" data-variant="secondary">
+                              <span class="material-symbols-outlined">
+                              inventory_2
+                              </span>
+                          </button>
+                      </div>
+                      <div>
+                          <!-- Save button -->
+                          <button title="Save note">
+                              <span class="material-symbols-outlined">
+                              save
+                              </span>
+                          </button>
+                      </div>
                   </aside>
               </form>
             </dialog>

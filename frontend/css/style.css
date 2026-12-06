@@ -61,6 +61,7 @@
 .modal {
     margin: 0;
     padding: 1rem;
+    height: 100%;
 }
 
 .modal button {
@@ -69,9 +70,20 @@
 }
 
 .title-input {
-
+    font-size: 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border: none;
 }
 
 .content-input {
     resize: none;
+    font-size: 1rem;
+    height: 100%;
+    border: none;
+}
+
+.v-divider {
+    padding-left: 22px;
+    border-left: 1px solid var(--secondary);
 }
