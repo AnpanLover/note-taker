@@ -23,5 +23,55 @@ async function loadData() {
   }
 }
 
+// confirm close dialog
+const closeConfirm = document.getElementById('close-confirmation');
+let targetDialog = null;
+let targetForm = null;
+
+// request close
+function requestClose(dialog, form) {
+  targetDialog = dialog;
+  targetForm = form;
+  if (formHaveInput(form)) {
+    closeConfirm.showModal();
+  } else {
+    discardNote();
+  }
+}
+
+document.querySelectorAll('dialog[confirmation]')
+  .forEach(dialog => {
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) {
+        const form = dialog.querySelector('form');
+        requestClose(dialog, form);
+      }
+    });
+  });
+
+// confirm discard
+function discardNote() {
+  targetDialog?.close();
+  targetDialog = null;
+  targetForm?.reset();
+  targetForm = null;
+  closeConfirm.close();
+};
+
+// form have input detection
+function formHaveInput(form) {
+  return [...form.elements].some(field => {
+    if (field.type === "checkbox" || field.type === "radio") {
+      return field.checked;
+    }
+
+    if (field.type === "button" || field.type === "submit" ||
+        field.type === "reset") {
+      return false;
+    }
+
+    return field.value?.trim() !== "";
+  });
+}
 
 // Main
