@@ -34,12 +34,12 @@
                     >
                 </button>
 
-                <article class="card" popover id="filter-popover">
+                <form class="card" popover id="filter-popover">
                     <h4>Hide Notes</h4>
 
                     <fieldset class="vstack">
                         <label>
-                            <input type="checkbox" />
+                            <input type="checkbox" checked/>
                             Hide Archived
                         </label>
 
@@ -66,14 +66,16 @@
                             <input type="date" />
                         </label>
                     </fieldset>
-                </article>
+                    <div class="hstack justify-end">
+                        <button class="outline" type="reset">Reset to Default</button>
+                    </div>
+                </form>
             </ot-dropdown>
         </nav>
 
         <main>
-            <div class="card-grid container">
-                <article class="card">
-                    <div>
+            <div class="card-grid" style="padding: 1rem 2rem;">
+                <article class="card hover-effect" tabindex="0" role="button">
                         <header>
                             <h3>Placeholder Text</h3>
                         </header>
@@ -82,132 +84,7 @@
                             casting long shadows across the empty street. A
                             gentle breeze
                         </span>
-                    </div>
                 </article>
-                <article class="card">
-                    <div>
-                        <header>
-                            <h3>Placeholder Text</h3>
-                        </header>
-                        <span class="line-clamp">
-                            Morning sunlight broke through the quiet mist,
-                            casting long shadows across the empty street. A
-                            gentle breeze stirred the treetops, scattering dry
-                            leaves along the damp stone walkway. From a nearby
-                            garden, the sharp aroma of damp earth and fresh pine
-                            filled the cool morning air. A stray cat darted
-                            swiftly between two parked cars, disappearing into
-                            the shadows of an alley. Further down the block, the
-                            dull rumble of an early delivery truck signaled the
-                            start of another day. Windows flickered to life one
-                            by one as kitchen lights revealed early risers
-                            brewing fresh coffee. Somewhere overhead, a flock of
-                            migrating birds cut a sharp V-shape across the pale
-                            gray sky. The town was slowly shaking off the chill
-                            of the night, trading silence for the rhythmic hum
-                            of routine. Every closed storefront seemed to wait
-                            patiently for the familiar click of unlocking doors.
-                            Within minutes, the stillness dissolved entirely,
-                            swept away by the steady pulse of morning life.
-                        </span>
-                    </div>
-                </article>
-                <article class="card">
-                    <div>
-                        <header>
-                            <h3>Placeholder Text</h3>
-                        </header>
-                        <span class="line-clamp">
-                            Morning sunlight broke through the quiet mist,
-                            casting long shadows across the empty street. A
-                            gentle breeze stirred the treetops, scattering dry
-                            leaves along the damp stone walkway. From a nearby
-                            garden, the sharp aroma of damp earth and fresh pine
-                            filled the cool morning air. A stray cat darted
-                            swiftly between two parked cars, disappearing into
-                            the shadows of an alley. Further down the block, the
-                            dull rumble of an early delivery truck signaled the
-                            start of another day. Windows flickered to life one
-                            by one as kitchen lights revealed early risers
-                            brewing fresh coffee. Somewhere overhead, a flock of
-                            migrating birds cut a sharp V-shape across the pale
-                            gray sky. The town was slowly shaking off the chill
-                            of the night, trading silence for the rhythmic hum
-                            of routine. Every closed storefront seemed to wait
-                            patiently for the familiar click of unlocking doors.
-                            Within minutes, the stillness dissolved entirely,
-                            swept away by the steady pulse of morning life.
-                        </span>
-                    </div>
-                </article>
-                <article class="card">
-                    <div>
-                        <header>
-                            <h3>Placeholder Text</h3>
-                        </header>
-                        <span class="line-clamp">
-                            Morning sunlight broke through the quiet mist,
-                            casting long shadows across the empty street. A
-                            gentle breeze stirred the treetops, scattering dry
-                            leaves along the damp stone walkway. From a nearby
-                            garden, the sharp aroma of damp earth and fresh pine
-                            filled the cool morning air. A stray cat darted
-                            swiftly between two parked cars, disappearing into
-                            the shadows of an alley. Further down the block, the
-                            dull rumble of an early delivery truck signaled the
-                            start of another day. Windows flickered to life one
-                            by one as kitchen lights revealed early risers
-                            brewing fresh coffee. Somewhere overhead, a flock of
-                            migrating birds cut a sharp V-shape across the pale
-                            gray sky. The town was slowly shaking off the chill
-                            of the night, trading silence for the rhythmic hum
-                            of routine. Every closed storefront seemed to wait
-                            patiently for the familiar click of unlocking doors.
-                            Within minutes, the stillness dissolved entirely,
-                            swept away by the steady pulse of morning life.
-                        </span>
-                    </div>
-                </article>
-                <article class="card">
-                    <div>
-                        <header>
-                            <h3>Placeholder Text</h3>
-                        </header>
-                        <span class="line-clamp">
-                            Morning sunlight broke through the quiet mist,
-                            casting long shadows across the
-                        </span>
-                    </div>
-                </article>
-                <article class="card">
-                    <div>
-                        <header>
-                            <h3>Placeholder Text</h3>
-                        </header>
-                        <span class="line-clamp">
-                            Morning sunlight broke through the quiet mist,
-                            casting long shadows across the empty street. A
-                            gentle breeze stirred the treetops, scattering dry
-                            leaves along the damp stone walkway. From a nearby
-                            garden, the sharp aroma of damp earth and fresh pine
-                            filled the cool morning air. A stray cat darted
-                            swiftly between two parked cars, disappearing into
-                            the shadows of an alley. Further down the block, the
-                            dull rumble of an early delivery truck signaled the
-                            start of another day. Windows flickered to life one
-                            by one as kitchen lights revealed early risers
-                            brewing fresh coffee. Somewhere overhead, a flock of
-                            migrating birds cut a sharp V-shape across the pale
-                            gray sky. The town was slowly shaking off the chill
-                            of the night, trading silence for the rhythmic hum
-                            of routine. Every closed storefront seemed to wait
-                            patiently for the familiar click of unlocking doors.
-                            Within minutes, the stillness dissolved entirely,
-                            swept away by the steady pulse of morning life.
-                        </span>
-                    </div>
-                </article>
-
             </div>
             <!--add button-->
             <button class="add-btn" type="button" commandfor="newNoteDialog" command="show-modal">
@@ -218,7 +95,7 @@
             <!--create new note modal-->
             <dialog id="newNoteDialog" class="modal" confirmation>
               <form method="dialog" id="newNoteForm">
-                  <main class="" style="padding-top: 0; height: 100%;">
+                  <main style="padding-top: 0; height: 100%;">
                       <input
                           type="text"
                           placeholder="Title..."
@@ -234,21 +111,75 @@
                       <div class="vstack">
                           <!-- Close button -->
                           <button title="Discard" data-variant="secondary" type="button" onclick="requestClose(newNoteDialog, newNoteForm)">
-                              <span class="material-symbols-outlined">
+                              <span class="material-symbols-outlined bigger">
                               close
                               </span>
                           </button>
                           <!-- Pin button -->
-                          <button title="Pin" class="outline">
-                              <span class="material-symbols-outlined">
+                          <button title="Pin" class="outline" type="button">
+                              <span class="material-symbols-outlined bigger">
                               keep
                               </span>
                           </button>
                       </div>
                       <div>
                           <!-- Save button -->
-                          <button title="Save">
-                              <span class="material-symbols-outlined">
+                          <button title="Save" type="button">
+                              <span class="material-symbols-outlined bigger">
+                              save
+                              </span>
+                          </button>
+                      </div>
+                  </aside>
+              </form>
+            </dialog>
+
+            <!--inspect note modal-->
+            <dialog id="inspectNoteDialog" class="modal" confirmation>
+              <form method="dialog" id="inspectNoteForm">
+                  <main style="padding-top: 0; height: 100%;">
+                      <input
+                          type="text"
+                          placeholder="Title..."
+                          class="title-input"
+                          maxlength="100"
+                          required
+                      >
+                      <textarea
+                          class="content-input"
+                      ></textarea>
+                  </main>
+                  <aside class="vstack items-center justify-between v-divider">
+                      <div class="vstack">
+                          <!-- Close button -->
+                          <button title="Discard" data-variant="secondary" type="button" onclick="requestClose(inspectNoteDialog, inspectNoteForm)">
+                              <span class="material-symbols-outlined bigger">
+                              close
+                              </span>
+                          </button>
+                          <!-- Pin button -->
+                          <button title="Pin" class="outline" type="button">
+                              <span class="material-symbols-outlined bigger">
+                              keep
+                              </span>
+                          </button>
+                          <!-- Archive button -->
+                          <button title="Archive" class="outline" type="button">
+                              <span class="material-symbols-outlined bigger">
+                              inventory_2
+                              </span>
+                          </button>
+                          <!-- Delete button -->
+                          <button title="Delete" class="outline" type="button">
+                              <span class="material-symbols-outlined bigger">
+                              delete
+                              </span>
+                          </button>
+                      </div>
+                      <div>
+                          <!-- Save button -->
+                          <button title="Save" type="button">
+                              <span class="material-symbols-outlined bigger">
                               save
                               </span>
                           </button>

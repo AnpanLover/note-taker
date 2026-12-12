@@ -1,3 +1,4 @@
+// testing fetch (will remove later)
 async function loadData() {
   const container = document.getElementById('output');
 

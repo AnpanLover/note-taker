@@ -31,6 +31,11 @@
   'opsz' 20
 }
 
+span.bigger {
+  font-size: 32px;
+  font-variation-settings: 'OPSZ' 32;
+}
+
 /*card grid column*/
 .card-grid {
   display: grid;
@@ -40,22 +45,16 @@
 
 @media (min-width: 768px) {
     .card-grid {
-      display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--gap-1, 1rem);
     }
 }
 
 .line-clamp {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 7;
+  -webkit-line-clamp: 10;
   overflow: hidden;
   word-break: break-word;
-}
-
-.container {
-    padding: 1rem 2rem;
 }
 
 .modal {
@@ -82,6 +81,11 @@
 .modal button {
     width: 4em;
     height: 4em;
+}
+
+.modal button.active {
+    border-color: var(--primary);
+    color: var(--foreground);
 }
 
 .title-input {
@@ -114,4 +118,14 @@ textarea.content-input:focus {
 .v-divider {
     padding-left: var(--space-4);
     border-left: 1px solid var(--secondary);
+}
+
+.hover-effect {
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
+  cursor: pointer;
+}
+
+.hover-effect:hover {
+    --_hov: color-mix(in srgb, var(--secondary), var(--background) 20%);
+    background-color: var(--_hov);
 }
