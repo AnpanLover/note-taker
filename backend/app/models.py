@@ -4,8 +4,8 @@ from pydantic import BaseModel, Field
 
 
 class Note(BaseModel):
-    title: str | None = Field(default=None, max_length=100)
-    content: str | None = None
+    title: str = Field(default="", max_length=100)
+    content: str = ""
     pinned: bool = False
     archived: bool = False
 

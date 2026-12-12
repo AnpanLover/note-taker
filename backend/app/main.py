@@ -21,19 +21,19 @@ app.add_middleware(
 
 
 @app.get("/notes/", status_code=status.HTTP_200_OK)
-async def get_all_notes():
+async def get_all_notes() -> list[NoteDB]:
     return list(database_dummy.values())
 
 
 @app.get("/notes/{note_id}", status_code=status.HTTP_200_OK)
-async def get_specific_note(note_id: Annotated[int, Path(ge=1)]):
+async def get_specific_note(note_id: Annotated[int, Path(ge=1)]) -> NoteDB:
     if not note_id in database_dummy:
         raise HTTPException(status_code=404, detail="note doesn't existed")
     return database_dummy[note_id]
 
 
 @app.post("/notes/", status_code=status.HTTP_201_CREATED)
-async def create_new_note(note: Note):
+async def create_new_note(note: Note) -> NoteDB:
     last_key = max(database_dummy.keys(), default=0) + 1
     convert_for_db: NoteDB = NoteDB(
         note_id=last_key,
@@ -50,7 +50,7 @@ async def create_new_note(note: Note):
 
 
 @app.delete("/notes/{note_id}", status_code=status.HTTP_200_OK)
-async def delete_note(note_id: Annotated[int, Path(ge=1)]):
+async def delete_note(note_id: Annotated[int, Path(ge=1)]) -> NoteDB:
     if not note_id in database_dummy:
         raise HTTPException(status_code=404, detail="note doesn't existed")
     deleted_note = database_dummy[note_id]
@@ -59,7 +59,7 @@ async def delete_note(note_id: Annotated[int, Path(ge=1)]):
 
 
 @app.patch("/notes/{note_id}", status_code=status.HTTP_200_OK)
-async def edit_note(note_id: Annotated[int, Path(ge=1)], note: Note):
+async def edit_note(note_id: Annotated[int, Path(ge=1)], note: Note) -> NoteDB:
     if not note_id in database_dummy:
         raise HTTPException(status_code=404, detail="note doesn't existed")
     stored_note = database_dummy[note_id]
