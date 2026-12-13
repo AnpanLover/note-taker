@@ -1,6 +1,6 @@
-// testing fetch (will remove later)
+// fetch all notes
 async function loadData() {
-  const container = document.getElementById('output');
+  const container = document.getElementById('card-container');
 
   try {
     const response = await fetch('http://localhost:8000/notes/');
@@ -10,18 +10,40 @@ async function loadData() {
     }
 
     const data = await response.json();
-    console.log(data);
-
     if (Array.isArray(data)) {
-      container.innerHTML = data.map(item =>`<p id="output" class="text-lg text-green-600 font-bold">Name: ${ item.title } <br> Date: ${ item.date_created }</p>`
-      ).join('<br>');
-    } else {
-      container.innerHTML = `<p id="output" class="text-lg text-green-600 font-bold">Name: ${ data }</p>`
+      container.innerHTML = data.map(note => `
+        <article class="card hover-effect note" tabindex="0" role="button" data-id="${note.note_id}">
+                <header>
+                    <h3>${note.title}</h3>
+                </header>
+                <span class="line-clamp">
+                    ${note.content}
+                </span>
+        </article>
+        `
+      ).join('');
     }
 
   } catch (error) {
-    container.textContent = `Failed to load data: ${error.message}`;
+    container.outerHTML = `
+      <p>Cannot connect to server. Please try again.</p>
+      `;
   }
+
+  reloadCount();
+}
+
+// reload active note counter text
+async function reloadCount() {
+  const counterElement = document.getElementById('active-note-counter');
+
+  const data = document.querySelectorAll('.note');
+
+  const count = [...data].filter(note => !note.hasAttribute('archived')).length;
+
+  counterElement.innerHTML = `
+    <p>Active Note counted: ${count}</p>
+    `;
 }
 
 // confirm close dialog
@@ -76,3 +98,4 @@ function formHaveInput(form) {
 }
 
 // Main
+loadData();

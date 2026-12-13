@@ -36,15 +36,17 @@ span.bigger {
   font-variation-settings: 'OPSZ' 32;
 }
 
-/*card grid column*/
-.card-grid {
+/* card container column style */
+#card-container {
+  padding: 1rem 2rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap-1, 1rem);
 }
 
+/* PC */
 @media (min-width: 768px) {
-    .card-grid {
+    #card-container {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
@@ -57,11 +59,13 @@ span.bigger {
   word-break: break-word;
 }
 
+/* modal */
 .modal {
     width: 90%;
     height: 60%;
 }
 
+/* PC */
 @media (min-width: 768px) {
     .modal {
         width: 50%;

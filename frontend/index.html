@@ -24,7 +24,10 @@
         </header>
 
         <nav class="sticky-nav hstack justify-between">
-            <p>Active Note counted: 5</p>
+            <!-- note counter that count the note that is not archived-->
+            <div id="active-note-counter"></div>
+
+            <!-- filter popover-->
             <ot-dropdown>
 
                 <button popovertarget="filter-popover" class="ghost">
@@ -74,18 +77,9 @@
         </nav>
 
         <main>
-            <div class="card-grid" style="padding: 1rem 2rem;">
-                <article class="card hover-effect" tabindex="0" role="button">
-                        <header>
-                            <h3>Placeholder Text</h3>
-                        </header>
-                        <span class="line-clamp">
-                            Morning sunlight broke through the quiet mist,
-                            casting long shadows across the empty street. A
-                            gentle breeze
-                        </span>
-                </article>
-            </div>
+            <!--card section-->
+            <div id="card-container"></div>
+
             <!--add button-->
             <button class="add-btn" type="button" commandfor="newNoteDialog" command="show-modal">
                 <span class="material-symbols-outlined" style="font-size: 2rem;"
