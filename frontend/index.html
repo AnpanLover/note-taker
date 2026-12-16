@@ -164,7 +164,7 @@
                               </span>
                           </button>
                           <!-- Delete button -->
-                          <button title="Delete" class="outline" type="button" onclick="deleteButton()">
+                          <button title="Delete" class="outline" type="button" onclick="requestDelete()">
                               <span class="material-symbols-outlined bigger">
                               delete
                               </span>
@@ -183,18 +183,33 @@
             </dialog>
 
             <!--close confirmation-->
-            <dialog id="close-confirmation" closedby="any" style="max-width: 350px;">
+            <dialog id="closeConfirmation" closedby="any" style="max-width: 360px;">
               <form method="dialog">
                 <header>
                   <h3 class="align-center">Discard this note?</h3>
-                  <p class="align-center">This action can't be undone, if you want to discard this note; click "Discard" to proceed.</p>
+                  <p class="align-center">This will discard everything in this note. click "Discard" to proceed.</p>
                 </header>
                 <footer class="row" style="padding-top: 20px;">
-                  <button type="button" commandfor="close-confirmation" command="close" class="col-6 outline">Cancel</button>
+                  <button type="button" commandfor="closeConfirmation" command="close" class="col-6 outline">Cancel</button>
                   <button type="button" onclick="discardNote()" class="col-6">Discard</button>
                 </footer>
               </form>
             </dialog>
+
+            <!--delete confirmation-->
+            <dialog id="deleteConfirmation" closedby="any" style="max-width: 360px;">
+              <form method="dialog">
+                <header>
+                  <h3 class="align-center">Delete this note?</h3>
+                  <p class="align-center">This will permanently delete this note and can't be reverted back. click "Confirm" to proceed.</p>
+                </header>
+                <footer class="row" style="padding-top: 20px;">
+                  <button type="button" commandfor="deleteConfirmation" command="close" class="col-6 outline">Cancel</button>
+                  <button type="button" onclick="deleteNote()" data-variant="danger" class="col-6">Delete</button>
+                </footer>
+              </form>
+            </dialog>
+
 
         </main>
 

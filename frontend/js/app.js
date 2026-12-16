@@ -61,10 +61,11 @@ async function reloadCount() {
 }
 
 // confirm close dialog
-const closeConfirm = document.getElementById("close-confirmation");
+const closeConfirm = document.getElementById("closeConfirmation");
 let targetDialog = null;
 let targetForm = null;
 let ogTargetFormValues = null;
+const deleteConfirm = document.getElementById("deleteConfirmation");
 
 function showModalNote(dialog, form) {
   targetDialog = dialog;
@@ -203,8 +204,13 @@ async function saveButton(method) {
   }
 }
 
-// delete button
-async function deleteButton() {
+// request delete
+function requestDelete() {
+    deleteConfirm.showModal();
+}
+
+// confirm delete
+async function deleteNote() {
   try {
     const response = await fetch(urlNotes + currentNoteId, {
       method: "DELETE",
@@ -214,6 +220,7 @@ async function deleteButton() {
       throw new Error(`HTTP error! Status: ${response.status}`);
     }
 
+    deleteConfirm.close();
     requestClose(true);
     startApp();
   } catch {
