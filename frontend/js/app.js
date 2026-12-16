@@ -67,15 +67,21 @@ let targetForm = null;
 let ogTargetFormValues = null;
 
 function showModalNote(dialog, form) {
-  ogTargetFormValues = Object.values(getFormValueForNoteAsObject(form)).map((el) => el);
+  targetDialog = dialog;
+  targetForm = form;
+  ogTargetFormValues = Object.values(getFormValueForNoteAsObject(targetForm)).map(
+    (el) => el,
+  );
   dialog.showModal();
 }
 
 // request close
-function requestClose(dialog, form, ignored = false) {
-  targetDialog = dialog;
-  targetForm = form;
-  if (formChangedInput(form) && ignored == false) {
+function requestClose(ignored = false) {
+  // check if any value has been changed (title, content, archive, pin)
+  const checkChanged = Object.values(getFormValueForNoteAsObject(targetForm)).some(
+    (el, index) => el !== ogTargetFormValues[index],
+  );
+  if (checkChanged && ignored == false) {
     closeConfirm.showModal();
   } else {
     discardNote();
@@ -87,16 +93,14 @@ document.querySelectorAll("dialog[confirmation]").forEach((dialog) => {
   // tap outside way
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) {
-      const form = dialog.querySelector("form");
-      requestClose(dialog, form);
+      requestClose();
     }
   });
 
   // esc way
   dialog.addEventListener("cancel", (e) => {
     e.preventDefault();
-    const form = dialog.querySelector("form");
-    requestClose(dialog, form);
+    requestClose();
   });
 });
 
@@ -109,13 +113,6 @@ function discardNote() {
   ogTargetFormValues = null;
   currentNoteId = null;
   closeConfirm.close();
-}
-
-// form input changed detection
-function formChangedInput(form) {
-  return Object.values(getFormValueForNoteAsObject(form)).some(
-    (el, index) => el !== ogTargetFormValues[index],
-  );
 }
 
 // inspecting note in home page
@@ -140,18 +137,22 @@ document.querySelector("#card-container").addEventListener("click", (e) => {
 
   // pin button check
   const pinButton = form.querySelector(".pin-toggle");
-  noteSelected.pinned == true ? pinButton.classList.add("active") : pinButton.classList.remove("active");
+  noteSelected.pinned == true
+    ? pinButton.classList.add("active")
+    : pinButton.classList.remove("active");
   // archive button check
   const archiveButton = form.querySelector(".archive-toggle");
-  noteSelected.archived == true ? archiveButton.classList.add("active") : archiveButton.classList.remove("active");
+  noteSelected.archived == true
+    ? archiveButton.classList.add("active")
+    : archiveButton.classList.remove("active");
 
   showModalNote(dialog, form);
 });
 
 // save button
 // "method" available value: POST | PATCH
-async function saveButton(method, dialog, form) {
-  const formValue = getFormValueForNoteAsObject(form);
+async function saveButton(method) {
+  const formValue = getFormValueForNoteAsObject(targetForm);
   // Cant type none or more than 100
   if (formValue.title == "" || formValue.title.length > 100) {
     return;
@@ -195,7 +196,25 @@ async function saveButton(method, dialog, form) {
       throw new Error(`HTTP error! Status: ${response.status}`);
     }
 
-    requestClose(dialog, form, true);
+    requestClose(true);
+    startApp();
+  } catch {
+    console.log("Cannot connect to server.");
+  }
+}
+
+// delete button
+async function deleteButton() {
+  try {
+    const response = await fetch(urlNotes + currentNoteId, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    requestClose(true);
     startApp();
   } catch {
     console.log("Cannot connect to server.");
@@ -218,7 +237,8 @@ function getFormValueForNoteAsObject(form) {
 
   // archive button check
   elements.archived =
-    form.querySelector(".archive-toggle")?.classList.contains("active") ?? false;
+    form.querySelector(".archive-toggle")?.classList.contains("active") ??
+    false;
 
   return elements;
 }

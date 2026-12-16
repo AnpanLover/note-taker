@@ -25,7 +25,7 @@
 
         <nav class="sticky-nav hstack justify-between">
             <!-- note counter that count the note that is not archived-->
-            <div id="active-note-counter"></div>
+            <div id="active-note-counter">Active Note counted: ...</div>
 
             <!-- filter popover-->
             <ot-dropdown>
@@ -104,7 +104,7 @@
                   <aside class="vstack items-center justify-between v-divider">
                       <div class="vstack">
                           <!-- Close button -->
-                          <button title="Discard" data-variant="secondary" type="button" onclick="requestClose(newNoteDialog, newNoteForm)">
+                          <button title="Discard" data-variant="secondary" type="button" onclick="requestClose()">
                               <span class="material-symbols-outlined bigger">
                               close
                               </span>
@@ -118,7 +118,7 @@
                       </div>
                       <div>
                           <!-- Save button -->
-                          <button title="Save" type="button" onclick="saveButton('POST', newNoteDialog, newNoteForm)">
+                          <button title="Save" type="button" onclick="saveButton('POST')">
                               <span class="material-symbols-outlined bigger">
                               save
                               </span>
@@ -146,7 +146,7 @@
                   <aside class="vstack items-center justify-between v-divider">
                       <div class="vstack">
                           <!-- Close button -->
-                          <button title="Discard" data-variant="secondary" type="button" onclick="requestClose(inspectNoteDialog, inspectNoteForm)">
+                          <button title="Discard" data-variant="secondary" type="button" onclick="requestClose()">
                               <span class="material-symbols-outlined bigger">
                               close
                               </span>
@@ -164,7 +164,7 @@
                               </span>
                           </button>
                           <!-- Delete button -->
-                          <button title="Delete" class="outline" type="button">
+                          <button title="Delete" class="outline" type="button" onclick="deleteButton()">
                               <span class="material-symbols-outlined bigger">
                               delete
                               </span>
@@ -172,7 +172,7 @@
                       </div>
                       <div>
                           <!-- Save button -->
-                          <button title="Save" type="button" onclick="saveButton('PATCH', inspectNoteDialog, inspectNoteForm)">
+                          <button title="Save" type="button" onclick="saveButton('PATCH')">
                               <span class="material-symbols-outlined bigger">
                               save
                               </span>
