@@ -110,7 +110,7 @@
                               </span>
                           </button>
                           <!-- Pin button -->
-                          <button title="Pin" class="outline" type="button">
+                          <button title="Pin" class="outline pin-toggle" type="button" onclick="toggle(this)">
                               <span class="material-symbols-outlined bigger">
                               keep
                               </span>
@@ -118,7 +118,7 @@
                       </div>
                       <div>
                           <!-- Save button -->
-                          <button title="Save" type="button">
+                          <button title="Save" type="button" onclick="saveButton('POST', newNoteDialog, newNoteForm)">
                               <span class="material-symbols-outlined bigger">
                               save
                               </span>
@@ -152,13 +152,13 @@
                               </span>
                           </button>
                           <!-- Pin button -->
-                          <button title="Pin" class="outline" type="button">
+                          <button title="Pin" class="outline pin-toggle" type="button" onclick="toggle(this)">
                               <span class="material-symbols-outlined bigger">
                               keep
                               </span>
                           </button>
                           <!-- Archive button -->
-                          <button title="Archive" class="outline" type="button">
+                          <button title="Archive" class="outline archive-toggle" type="button" onclick="toggle(this)">
                               <span class="material-symbols-outlined bigger">
                               inventory_2
                               </span>
@@ -172,7 +172,7 @@
                       </div>
                       <div>
                           <!-- Save button -->
-                          <button title="Save" type="button">
+                          <button title="Save" type="button" onclick="saveButton('PATCH', inspectNoteDialog, inspectNoteForm)">
                               <span class="material-symbols-outlined bigger">
                               save
                               </span>

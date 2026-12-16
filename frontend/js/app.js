@@ -1,11 +1,14 @@
+// url to fetch
+const urlBase = "http://localhost:8000/";
+const urlNotes = urlBase + "notes/";
+
 let allNotes = [];
 let currentNoteId = null;
 
 // fetch all notes
 async function startApp() {
-
   try {
-    const response = await fetch('http://localhost:8000/notes/');
+    const response = await fetch(urlNotes);
 
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);
@@ -15,40 +18,42 @@ async function startApp() {
     allNotes = data;
     displayAllNotes();
     reloadCount();
-
   } catch {
     console.log("Cannot connect to server.");
   }
-
 }
 
 // display all notes received
 async function displayAllNotes() {
-  const container = document.getElementById('card-container');
+  const container = document.getElementById("card-container");
 
   if (Array.isArray(allNotes)) {
-    container.innerHTML = allNotes.map(note => `
+    container.innerHTML = allNotes
+      .map(
+        (note) => `
       <article class="card hover-effect note" tabindex="0" role="button" data-id="${note.note_id}">
               <header>
-                  <h3>${note.title}</h3>
+                  <h3>${note.title ?? ""}</h3>
               </header>
               <span class="line-clamp">
-                  ${note.content}
+                  ${note.content ?? ""}
               </span>
       </article>
-      `
-    ).join('');
+      `,
+      )
+      .join("");
   }
-
 }
 
 // reload active note counter text
 async function reloadCount() {
-  const counterElement = document.getElementById('active-note-counter');
+  const counterElement = document.getElementById("active-note-counter");
 
-  const data = document.querySelectorAll('.note');
+  const data = document.querySelectorAll(".note");
 
-  const count = [...data].filter(note => !note.hasAttribute('archived')).length;
+  const count = [...data].filter(
+    (note) => !note.hasAttribute("archived"),
+  ).length;
 
   counterElement.innerHTML = `
     <p>Active Note counted: ${count}</p>
@@ -56,37 +61,44 @@ async function reloadCount() {
 }
 
 // confirm close dialog
-const closeConfirm = document.getElementById('close-confirmation');
+const closeConfirm = document.getElementById("close-confirmation");
 let targetDialog = null;
 let targetForm = null;
 let ogTargetFormValues = null;
 
 function showModalNote(dialog, form) {
-  ogTargetFormValues = [...form.elements].map(el => el.value);
+  ogTargetFormValues = Object.values(getFormValueForNoteAsObject(form)).map((el) => el);
   dialog.showModal();
 }
 
 // request close
-function requestClose(dialog, form) {
+function requestClose(dialog, form, ignored = false) {
   targetDialog = dialog;
   targetForm = form;
-  if (formChangedInput(form)) {
+  if (formChangedInput(form) && ignored == false) {
     closeConfirm.showModal();
   } else {
     discardNote();
   }
 }
 
-// Modal: close when tap outside
-document.querySelectorAll('dialog[confirmation]')
-  .forEach(dialog => {
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) {
-        const form = dialog.querySelector('form');
-        requestClose(dialog, form);
-      }
-    });
+// Modal: close confirm trigger
+document.querySelectorAll("dialog[confirmation]").forEach((dialog) => {
+  // tap outside way
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) {
+      const form = dialog.querySelector("form");
+      requestClose(dialog, form);
+    }
   });
+
+  // esc way
+  dialog.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    const form = dialog.querySelector("form");
+    requestClose(dialog, form);
+  });
+});
 
 // confirm discard
 function discardNote() {
@@ -95,37 +107,121 @@ function discardNote() {
   targetForm?.reset();
   targetForm = null;
   ogTargetFormValues = null;
+  currentNoteId = null;
   closeConfirm.close();
-};
+}
 
 // form input changed detection
 function formChangedInput(form) {
-  return [...form.elements].some((el, index) => el.value !== ogTargetFormValues[index]
+  return Object.values(getFormValueForNoteAsObject(form)).some(
+    (el, index) => el !== ogTargetFormValues[index],
   );
 }
 
 // inspecting note in home page
-document.querySelector('#card-container')
-  .addEventListener('click', (e) => {
-    const cardClicked = e.target.closest('.note');
-    if (cardClicked == null) {
-      return;
+document.querySelector("#card-container").addEventListener("click", (e) => {
+  const cardClicked = e.target.closest(".note");
+  if (cardClicked == null) {
+    return;
+  }
+  const noteId = Number(cardClicked.dataset.id);
+  const noteSelected = allNotes.find((n) => n.note_id === noteId);
+  if (noteSelected == null) {
+    return;
+  }
+  currentNoteId = noteId;
+
+  // show the inspecting modal
+  const form = document.getElementById("inspectNoteForm");
+  const dialog = document.getElementById("inspectNoteDialog");
+
+  form.querySelector(".title-input").value = noteSelected.title;
+  form.querySelector(".content-input").value = noteSelected.content;
+
+  // pin button check
+  const pinButton = form.querySelector(".pin-toggle");
+  noteSelected.pinned == true ? pinButton.classList.add("active") : pinButton.classList.remove("active");
+  // archive button check
+  const archiveButton = form.querySelector(".archive-toggle");
+  noteSelected.archived == true ? archiveButton.classList.add("active") : archiveButton.classList.remove("active");
+
+  showModalNote(dialog, form);
+});
+
+// save button
+// "method" available value: POST | PATCH
+async function saveButton(method, dialog, form) {
+  const formValue = getFormValueForNoteAsObject(form);
+  // Cant type none or more than 100
+  if (formValue.title == "" || formValue.title.length > 100) {
+    return;
+  }
+  try {
+    let response;
+
+    switch (method) {
+      case "POST":
+        response = await fetch(urlNotes, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: formValue.title,
+            content: formValue.content,
+            pinned: formValue.pinned,
+            archived: formValue.archived,
+          }),
+        });
+        break;
+      case "PATCH":
+        response = await fetch(urlNotes + currentNoteId, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: formValue.title,
+            content: formValue.content,
+            pinned: formValue.pinned,
+            archived: formValue.archived,
+          }),
+        });
+
+        break;
     }
-    const noteId = Number(cardClicked.dataset.id);
-    const noteSelected = allNotes.find(n => n.note_id === noteId);
-    if (noteSelected == null) {
-      return;
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
     }
 
-    // show the inspecting modal
-    const form = document.getElementById('inspectNoteForm');
-    const dialog = document.getElementById('inspectNoteDialog');
+    requestClose(dialog, form, true);
+    startApp();
+  } catch {
+    console.log("Cannot connect to server.");
+  }
+}
 
-    form.querySelector('.title-input').value = noteSelected.title;
-    form.querySelector('.content-input').value = noteSelected.content;
-    showModalNote(dialog, form);
-  });
+function toggle(button) {
+  button.classList.toggle("active");
+}
 
+function getFormValueForNoteAsObject(form) {
+  // title and content
+  const elements = {
+    title: form.querySelector(".title-input").value,
+    content: form.querySelector(".content-input").value,
+  };
+  // pin button check
+  elements.pinned =
+    form.querySelector(".pin-toggle")?.classList.contains("active") ?? false;
+
+  // archive button check
+  elements.archived =
+    form.querySelector(".archive-toggle")?.classList.contains("active") ?? false;
+
+  return elements;
+}
 
 // start
 startApp();
