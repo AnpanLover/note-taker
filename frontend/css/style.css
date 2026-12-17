@@ -51,10 +51,24 @@ span.bigger {
     }
 }
 
-.line-clamp {
+/* note's title in home page*/
+.line-title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 10;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+
+  /* padding so the text not overlap with pin icon*/
+  padding-right: 1.5rem;
+}
+
+/* note's content in home page*/
+.line-content {
+  padding-top: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 9;
   overflow: hidden;
   word-break: break-word;
 }
@@ -132,9 +146,39 @@ textarea.content-input:focus {
 .hover-effect:hover {
     --_hov: color-mix(in srgb, var(--secondary), var(--background) 20%);
     background-color: var(--_hov);
+
+    /* if note has "archived" attribute; change appearance */
+    &[archived] {
+        --_hov: color-mix(in srgb, var(--muted-foreground), var(--background) 20%);
+        border-color: var(--_hov);
+        color: var(--foreground);
+    }
 }
 
 .note {
+    position: relative;
     border-radius: 1rem;
+
+    /* fixed the note's height cuz it look gud */
     height: 21rem;
+
+    /* if note has "archived" attribute; change appearance */
+    &[archived] {
+        background-color: transparent;
+        color: var(--muted-foreground);
+    }
+}
+
+/* if there "pinned" attribute; show pin icon*/
+[pinned] > .pin-icon {
+  color: var(--foreground);
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+}
+
+/* if the class "note" has no "pinned" attribute; make pin icon invisible*/
+.note:not([pinned]) > .pin-icon {
+    display: none;
 }

@@ -31,16 +31,19 @@ async function displayAllNotes() {
     container.innerHTML = allNotes
       .map(
         (note) => `
-      <article class="card hover-effect note" tabindex="0" role="button" data-id="${note.note_id}">
-              <header>
-                  <h3>${note.title ?? ""}</h3>
-              </header>
-              <span class="line-clamp">
-                  ${note.content ?? ""}
-              </span>
+      <article class="card hover-effect note" tabindex="0" role="button" data-id="${note.note_id}" ${note.archived ? 'archived' : ''} ${note.pinned ? 'pinned' : ''}>
+        <span class="material-symbols-outlined bigger pin-icon">
+        keep
+        </span>
+        <header class="line-title">
+            <h3>${note.title ?? ""}</h3>
+        </header>
+        <main class="line-content">
+            ${note.content ?? ""}
+        </main>
       </article>
       `,
-      )
+    )
       .join("");
   }
 }
@@ -70,18 +73,18 @@ const deleteConfirm = document.getElementById("deleteConfirmation");
 function showModalNote(dialog, form) {
   targetDialog = dialog;
   targetForm = form;
-  ogTargetFormValues = Object.values(getFormValueForNoteAsObject(targetForm)).map(
-    (el) => el,
-  );
+  ogTargetFormValues = Object.values(
+    getFormValueForNoteAsObject(targetForm),
+  ).map((el) => el);
   dialog.showModal();
 }
 
 // request close
 function requestClose(ignored = false) {
   // check if any value has been changed (title, content, archive, pin)
-  const checkChanged = Object.values(getFormValueForNoteAsObject(targetForm)).some(
-    (el, index) => el !== ogTargetFormValues[index],
-  );
+  const checkChanged = Object.values(
+    getFormValueForNoteAsObject(targetForm),
+  ).some((el, index) => el !== ogTargetFormValues[index]);
   if (checkChanged && ignored == false) {
     closeConfirm.showModal();
   } else {
@@ -156,7 +159,9 @@ async function saveButton(method) {
   const formValue = getFormValueForNoteAsObject(targetForm);
   // Cant type none or more than 100
   if (formValue.title == "") {
-    ot.toast('Title can\'t be empty, write something.', 'Save failed', { variant: 'danger' });
+    ot.toast("Title can't be empty, write something.", "Save failed", {
+      variant: "danger",
+    });
     return;
   }
   try {
@@ -177,7 +182,9 @@ async function saveButton(method) {
           }),
         });
 
-        ot.toast('Your note is created successfully.', 'Note created', { variant: 'info' });
+        ot.toast("Your note is created successfully.", "Note created", {
+          variant: "info",
+        });
         break;
       case "PATCH":
         response = await fetch(urlNotes + currentNoteId, {
@@ -193,7 +200,9 @@ async function saveButton(method) {
           }),
         });
 
-        ot.toast('Your note is saved successfully.', 'Note saved', { variant: 'info' });
+        ot.toast("Your note is saved successfully.", "Note saved", {
+          variant: "info",
+        });
         break;
     }
 
@@ -210,7 +219,7 @@ async function saveButton(method) {
 
 // request delete
 function requestDelete() {
-    deleteConfirm.showModal();
+  deleteConfirm.showModal();
 }
 
 // confirm delete
@@ -224,7 +233,9 @@ async function deleteNote() {
       throw new Error(`HTTP error! Status: ${response.status}`);
     }
 
-    ot.toast('Your note is deleted successfully.', 'Note deleted', { variant: 'info' });
+    ot.toast("Your note is deleted successfully.", "Note deleted", {
+      variant: "info",
+    });
     deleteConfirm.close();
     requestClose(true);
     startApp();
