@@ -155,7 +155,8 @@ document.querySelector("#card-container").addEventListener("click", (e) => {
 async function saveButton(method) {
   const formValue = getFormValueForNoteAsObject(targetForm);
   // Cant type none or more than 100
-  if (formValue.title == "" || formValue.title.length > 100) {
+  if (formValue.title == "") {
+    ot.toast('Title can\'t be empty, write something.', 'Save failed', { variant: 'danger' });
     return;
   }
   try {
@@ -175,6 +176,8 @@ async function saveButton(method) {
             archived: formValue.archived,
           }),
         });
+
+        ot.toast('Your note is created successfully.', 'Note created', { variant: 'info' });
         break;
       case "PATCH":
         response = await fetch(urlNotes + currentNoteId, {
@@ -190,6 +193,7 @@ async function saveButton(method) {
           }),
         });
 
+        ot.toast('Your note is saved successfully.', 'Note saved', { variant: 'info' });
         break;
     }
 
@@ -220,6 +224,7 @@ async function deleteNote() {
       throw new Error(`HTTP error! Status: ${response.status}`);
     }
 
+    ot.toast('Your note is deleted successfully.', 'Note deleted', { variant: 'info' });
     deleteConfirm.close();
     requestClose(true);
     startApp();

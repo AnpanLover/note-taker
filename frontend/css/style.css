@@ -133,3 +133,8 @@ textarea.content-input:focus {
     --_hov: color-mix(in srgb, var(--secondary), var(--background) 20%);
     background-color: var(--_hov);
 }
+
+.note {
+    border-radius: 1rem;
+    height: 21rem;
+}
