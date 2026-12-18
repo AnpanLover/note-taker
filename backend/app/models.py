@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import datetime
 
 from pydantic import BaseModel, Field
 
@@ -12,5 +12,5 @@ class Note(BaseModel):
 
 class NoteDB(Note):
     note_id: int = Field(ge=1)
-    last_edited: date
-    date_created: date
+    last_edited: datetime
+    date_created: datetime
