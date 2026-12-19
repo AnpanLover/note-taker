@@ -68,7 +68,7 @@ span.bigger {
   padding-top: 0;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 9;
+  -webkit-line-clamp: 8;
   overflow: hidden;
   word-break: break-word;
 }
@@ -156,6 +156,7 @@ textarea.content-input:focus {
 }
 
 .note {
+    padding: 1.5rem 1rem;
     position: relative;
     border-radius: 1rem;
 

@@ -31,21 +31,35 @@ async function displayAllNotes() {
     container.innerHTML = allNotes
       .map(
         (note) => `
-      <article class="card hover-effect note" tabindex="0" role="button" data-id="${note.note_id}" ${note.archived ? 'archived' : ''} ${note.pinned ? 'pinned' : ''}>
+      <article class="card hover-effect note vstack justify-between" tabindex="0" role="button" data-id="${note.note_id}" ${note.archived ? 'archived' : ''} ${note.pinned ? 'pinned' : ''}>
         <span class="material-symbols-outlined bigger pin-icon">
         keep
         </span>
-        <header class="line-title">
-            <h3>${note.title ?? ""}</h3>
-        </header>
-        <main class="line-content">
-            ${note.content ?? ""}
-        </main>
+        <div>
+            <header class="line-title">
+              <h4>${note.title ?? ""}</h4>
+            </header>
+            <main class="line-content">
+              ${note.content ?? ""}
+            </main>
+        </div>
+        <footer style="margin-bottom: -0.5rem;">
+            <p class="text-lighter">Edited: ${turnDatetimeIntoDate(note.last_edited)} </p>
+        </footer>
       </article>
       `,
     )
       .join("");
   }
+}
+
+// turn datetime into date, ex: 5 Dec 2026, 22 Jan 2027
+function turnDatetimeIntoDate(datetime) {
+  return new Date(datetime).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  })
 }
 
 // reload active note counter text
