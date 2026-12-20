@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Path, status
@@ -21,13 +21,48 @@ app.add_middleware(
 
 
 @app.get("/notes/", status_code=status.HTTP_200_OK)
-async def get_all_notes() -> list[NoteDB]:
+async def get_all_notes(
+    hide_pinned: bool | None = None,
+    hide_archived: bool | None = None,
+    hide_regular: bool | None = None,
+) -> list[NoteDB]:
     # get all notes as list [{note_id: 1}, {note_id: 2}, ...]
     all_notes: list[NoteDB] = list(database_dummy.values())
 
+    # filtered notes
+    # separate each note into different category as Set: pinned, archived, regular
+    # ex: {1, 2, 5, 8,}
+    pinned: set[int] = set()
+    for note in all_notes:
+        if note.pinned == True: pinned.add(note.note_id)
+
+    archived: set[int] = set()
+    for note in all_notes:
+        if note.archived == True: archived.add(note.note_id)
+
+    regular: set[int] = set()
+    for note in all_notes:
+        if note.pinned == False and note.archived == False: regular.add(note.note_id)
+
+    # store all note's id ex: {1, 2, 5, 8}
+    notes_sets: set[int] = set()
+    for note in all_notes:
+        notes_sets.add(note.note_id)
+
+    # use Set method to filter each category
+    if hide_pinned == True: notes_sets = notes_sets.difference(pinned)
+    if hide_archived == True: notes_sets = notes_sets.difference(archived)
+    if hide_regular == True: notes_sets = notes_sets.difference(regular)
+
+    # turn result into List
+    filtered_notes: list[NoteDB] = list(filter(lambda note: note.note_id in notes_sets, all_notes))
+
+    # sorted notes
     # sorted by last_edited
-    sorted_notes: list[NoteDB] = sorted(all_notes, key=lambda note: note.last_edited.timestamp(), reverse=True)
-    # sorted by pinned > regular note > pinned archived > archived
+    sorted_notes: list[NoteDB] = sorted(
+        filtered_notes, key=lambda note: note.last_edited.timestamp(), reverse=True
+    )
+    # sorted by priority: pinned > regular note > pinned archived > archived
     sorted_notes = sorted(sorted_notes, key=get_priority_tag)
 
     return sorted_notes
@@ -76,6 +111,7 @@ async def edit_note(note_id: Annotated[int, Path(ge=1)], note: Note) -> NoteDB:
     updated_note.last_edited = datetime.now()
     database_dummy[note_id] = updated_note
     return updated_note
+
 
 def get_priority_tag(note: NoteDB):
     if note.pinned == True and note.archived == False:

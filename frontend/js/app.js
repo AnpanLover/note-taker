@@ -8,7 +8,8 @@ let currentNoteId = null;
 // fetch all notes
 async function startApp() {
   try {
-    const response = await fetch(urlNotes);
+    const filterValue = getFilterValue();
+    const response = await fetch(urlNotes + queryCreate(filterValue));
 
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);
@@ -60,6 +61,31 @@ function turnDatetimeIntoDate(datetime) {
     month: 'short',
     year: 'numeric'
   })
+}
+
+const filterForm = document.getElementById('filter-popover')
+
+// get filter's value
+function getFilterValue() {
+  // array type that contain value based on form's value checked
+  const formValue = new FormData(filterForm).getAll("hide");
+  return formValue;
+}
+// detect change and reloaded for filter
+filterForm.addEventListener("change", () => setTimeout(detectChange, 67));
+filterForm.addEventListener("reset", () => setTimeout(detectChange, 67));
+
+function detectChange() {
+  startApp();
+}
+
+// return query search for backend
+function queryCreate(filterValue) {
+  // filter Query
+  const archived = filterValue.includes("archived") ? "hide_archived=1&" : '';
+  const pinned = filterValue.includes("pinned") ? "hide_pinned=1&" : '';
+  const regular = filterValue.includes("regular") ? "hide_regular=1&" : '';
+  return `?${archived}${pinned}${regular}`;
 }
 
 // reload active note counter text
