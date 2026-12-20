@@ -1,23 +1,28 @@
 from datetime import datetime
+from pathlib import Path as pathlib
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Path, status
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from .database import database_dummy
 from .models import Note, NoteDB
 
+# paths
+# root: note-taker/
+BASE_PATH = pathlib(__file__).resolve().parents[2]
+# front end: note-taker/frontend
+FRONTEND_PATH = BASE_PATH / "frontend"
+
 app = FastAPI()
 
-origins = ["http://localhost:8000", "http://localhost", "http://127.0.0.1:57391"]
+app.mount("/static", StaticFiles(directory=FRONTEND_PATH), name="static")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+
+@app.get("/")
+async def root():
+    return FileResponse(FRONTEND_PATH / "index.html")
 
 
 @app.get("/notes/", status_code=status.HTTP_200_OK)
@@ -34,15 +39,18 @@ async def get_all_notes(
     # ex: {1, 2, 5, 8,}
     pinned: set[int] = set()
     for note in all_notes:
-        if note.pinned == True: pinned.add(note.note_id)
+        if note.pinned == True:
+            pinned.add(note.note_id)
 
     archived: set[int] = set()
     for note in all_notes:
-        if note.archived == True: archived.add(note.note_id)
+        if note.archived == True:
+            archived.add(note.note_id)
 
     regular: set[int] = set()
     for note in all_notes:
-        if note.pinned == False and note.archived == False: regular.add(note.note_id)
+        if note.pinned == False and note.archived == False:
+            regular.add(note.note_id)
 
     # store all note's id ex: {1, 2, 5, 8}
     notes_sets: set[int] = set()
@@ -50,12 +58,17 @@ async def get_all_notes(
         notes_sets.add(note.note_id)
 
     # use Set method to filter each category
-    if hide_pinned == True: notes_sets = notes_sets.difference(pinned)
-    if hide_archived == True: notes_sets = notes_sets.difference(archived)
-    if hide_regular == True: notes_sets = notes_sets.difference(regular)
+    if hide_pinned == True:
+        notes_sets = notes_sets.difference(pinned)
+    if hide_archived == True:
+        notes_sets = notes_sets.difference(archived)
+    if hide_regular == True:
+        notes_sets = notes_sets.difference(regular)
 
     # turn result into List
-    filtered_notes: list[NoteDB] = list(filter(lambda note: note.note_id in notes_sets, all_notes))
+    filtered_notes: list[NoteDB] = list(
+        filter(lambda note: note.note_id in notes_sets, all_notes)
+    )
 
     # sorted notes
     # sorted by last_edited
