@@ -240,5 +240,20 @@ pyrightconfig.json
 # zed
 .zed
 
+# SQLite database files
+*.sqlite
+*.sqlite3
+*.db
+
+# SQLite temporary and journal files
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-journal
+*.db-shm
+*.db-wal
+*.db-journal
+
 # random command line testing at development
 command.txt
