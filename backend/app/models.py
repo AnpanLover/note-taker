@@ -13,8 +13,8 @@ class NoteBase(SQLModel):
 # this one stored in database
 class Note(NoteBase, table=True):
     note_id: int = Field(ge=1, primary_key=True)
-    last_edited: datetime = Field(default_factory=datetime.now, index=True)
-    date_created: datetime = Field(default_factory=datetime.now)
+    last_edited: datetime = Field(default_factory=lambda: datetime.now(), index=True)
+    date_created: datetime = Field(default_factory=lambda: datetime.now())
 
 # this one send to client
 class NotePublic(NoteBase):

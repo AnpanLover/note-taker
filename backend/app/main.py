@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Path, status
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from sqlmodel import select
 
 from .database import SessionDep, create_db_and_tables
 from .models import Note, NoteCreate, NotePublic, NoteUpdate
@@ -31,12 +32,13 @@ async def root():
 
 
 # get all note (filtered + sorted)
-@app.get("/notes/", status_code=status.HTTP_200_OK)
+@app.get("/notes/", status_code=status.HTTP_200_OK, response_model=NotePublic)
 async def get_all_notes(
+    session: SessionDep,
     hide_pinned: bool | None = None,
     hide_archived: bool | None = None,
     hide_regular: bool | None = None,
-) -> list[NoteDB]:
+):
 
     # option for filtering_notes()
     option: dict[str, bool | None] = {
@@ -46,10 +48,10 @@ async def get_all_notes(
     }
 
     # filtered notes
-    filtered_notes: list[NoteDB] = filtering_notes(option)
+    filtered_notes: list[Note] = filtering_notes(session, option)
 
     # sorted by last_edited
-    sorted_notes: list[NoteDB] = sorted(
+    sorted_notes: list[Note] = sorted(
         filtered_notes, key=lambda note: note.last_edited.timestamp(), reverse=True
     )
     # sorted by priority: pinned > regular note > pinned archived > archived
@@ -110,9 +112,9 @@ def get_priority_tag(note: NoteDB):
         return 4
 
 
-def filtering_notes(option: dict[str, bool | None]) -> list[NoteDB]:
+def filtering_notes(session: SessionDep, option: dict[str, bool | None]) -> list[Note]:
     # get all notes as list [{note_id: 1}, {note_id: 2}, ...]
-    all_notes: list[NoteDB] = list(database_dummy.values())
+    all_notes: list[Note] = list(session.exec(select(Note)).all())
 
     # filtered notes
     # separate each note into different category as Set: pinned, archived, regular
