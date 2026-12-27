@@ -5,7 +5,7 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Path, status
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from sqlmodel import select
+from sqlmodel import and_, or_, select
 
 from .database import SessionDep, create_db_and_tables
 from .models import Note, NoteCreate, NotePublic, NoteUpdate
@@ -61,21 +61,13 @@ async def get_all_notes(
 
 
 # create a note
-@app.post("/notes/", status_code=status.HTTP_201_CREATED)
-async def create_new_note(note: Note) -> NoteDB:
-    last_key = max(database_dummy.keys(), default=0) + 1
-    convert_for_db: NoteDB = NoteDB(
-        note_id=last_key,
-        title=note.title,
-        content=note.content,
-        last_edited=datetime.now(),
-        date_created=datetime.now(),
-        pinned=note.pinned,
-        archived=note.archived,
-    )
-
-    database_dummy[last_key] = convert_for_db
-    return convert_for_db
+@app.post("/notes/", status_code=status.HTTP_201_CREATED, response_model=NotePublic)
+async def create_new_note(note: NoteCreate, session: SessionDep):
+    note_db = Note.model_validate(note)
+    session.add(note_db)
+    session.commit()
+    session.refresh(note_db)
+    return note_db
 
 
 # delete a note
@@ -101,7 +93,7 @@ async def edit_note(note_id: Annotated[int, Path(ge=1)], note: Note) -> NoteDB:
     return updated_note
 
 
-def get_priority_tag(note: NoteDB):
+def get_priority_tag(note: Note):
     if note.pinned == True and note.archived == False:
         return 1
     elif note.pinned == False and note.archived == False:
@@ -113,39 +105,25 @@ def get_priority_tag(note: NoteDB):
 
 
 def filtering_notes(session: SessionDep, option: dict[str, bool | None]) -> list[Note]:
-    # get all notes as list [{note_id: 1}, {note_id: 2}, ...]
-    all_notes: list[Note] = list(session.exec(select(Note)).all())
 
-    # filtered notes
-    # separate each note into different category as Set: pinned, archived, regular
-    # ex: {1, 2, 5, 8,}
-    pinned: set[int] = set()
-    for note in all_notes:
-        if note.pinned == True:
-            pinned.add(note.note_id)
+    statement = select(Note).where(
+        or_(
+            and_(
+                Note.pinned == True,
+                not option["hide_pinned"]
+            ),
+            and_(
+                Note.archived == True,
+                not option["hide_archived"]
+            ),
+            and_(
+                Note.pinned == False,
+                Note.archived == False,
+                not option["hide_regular"]
+            )
+        )
+    )
 
-    archived: set[int] = set()
-    for note in all_notes:
-        if note.archived == True:
-            archived.add(note.note_id)
 
-    regular: set[int] = set()
-    for note in all_notes:
-        if note.pinned == False and note.archived == False:
-            regular.add(note.note_id)
-
-    # store all note's id ex: {1, 2, 5, 8}
-    notes_sets: set[int] = set()
-    for note in all_notes:
-        notes_sets.add(note.note_id)
-
-    # use Set method to filter each category
-    if option["hide_pinned"] == True:
-        notes_sets = notes_sets.difference(pinned)
-    if option["hide_archived"] == True:
-        notes_sets = notes_sets.difference(archived)
-    if option["hide_regular"] == True:
-        notes_sets = notes_sets.difference(regular)
-
-    # return as List of NoteDB
-    return list(filter(lambda note: note.note_id in notes_sets, all_notes))
+    # return as List of Note
+    return list(session.exec(statement).all())
