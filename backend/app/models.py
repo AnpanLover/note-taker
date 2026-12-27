@@ -1,16 +1,34 @@
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from sqlmodel import Field, SQLModel
 
 
-class Note(BaseModel):
+# this one is the base field for all Note* class below
+class NoteBase(SQLModel):
     title: str = Field(max_length=100)
-    content: str = ""
-    pinned: bool = False
-    archived: bool = False
+    content: str = Field(default="")
+    pinned: bool = Field(default=False, index=True)
+    archived: bool = Field(default=False, index=True)
 
+# this one stored in database
+class Note(NoteBase, table=True):
+    note_id: int = Field(ge=1, primary_key=True)
+    last_edited: datetime = Field(default_factory=datetime.now, index=True)
+    date_created: datetime = Field(default_factory=datetime.now)
 
-class NoteDB(Note):
-    note_id: int = Field(ge=1)
+# this one send to client
+class NotePublic(NoteBase):
+    note_id: int
     last_edited: datetime
     date_created: datetime
+
+# this one receive from client to create note
+class NoteCreate(NoteBase):
+    pass
+
+# this one revieve from client to update note
+class NoteUpdate(SQLModel):
+    title: str | None = Field(default=None, max_length=100)
+    content: str | None
+    pinned: bool | None = None
+    archived: bool | None = None

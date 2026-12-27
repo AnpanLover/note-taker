@@ -1,21 +1,25 @@
+from contextlib import asynccontextmanager
 from datetime import datetime
-from pathlib import Path as pathlib
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Path, status
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from .database import database_dummy
-from .models import Note, NoteDB
+from .database import SessionDep, create_db_and_tables
+from .models import Note, NoteCreate, NotePublic, NoteUpdate
+from .path_directory import FRONTEND_PATH
 
-# paths
-# root: note-taker/
-BASE_PATH = pathlib(__file__).resolve().parents[2]
-# front end: note-taker/frontend
-FRONTEND_PATH = BASE_PATH / "frontend"
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # print("app started")
+    create_db_and_tables()
+    yield
+    # print("app stopped")
+
+
+app = FastAPI(lifespan=lifespan)
 
 app.mount("/static", StaticFiles(directory=FRONTEND_PATH), name="static")
 
