@@ -33,6 +33,6 @@ class NoteCreate(NoteBase):
 # this one revieve from client to update note
 class NoteUpdate(SQLModel):
     title: str | None = Field(default=None, max_length=100)
-    content: str | None
+    content: str | None = None
     pinned: bool | None = None
     archived: bool | None = None

@@ -1,5 +1,5 @@
 from contextlib import asynccontextmanager
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Path, status
@@ -89,7 +89,7 @@ async def edit_note(note_id: Annotated[int, Path(ge=1)], note: NoteUpdate, sessi
     if not note_db:
         raise HTTPException(status_code=404, detail="note doesn't existed")
     update_data = note.model_dump(exclude_unset=True)
-    update_data["last_edited"] = datetime.now()
+    update_data["last_edited"] = datetime.now(UTC) # set last edited up to date
     note_db.sqlmodel_update(update_data)
     session.add(note_db)
     session.commit()
