@@ -32,7 +32,7 @@ async def root():
 
 
 # get all note (filtered + sorted)
-@app.get("/notes/", status_code=status.HTTP_200_OK, response_model=NotePublic)
+@app.get("/notes/", status_code=status.HTTP_200_OK, response_model=list[NotePublic])
 async def get_all_notes(
     session: SessionDep,
     hide_pinned: bool | None = None,
@@ -71,26 +71,30 @@ async def create_new_note(note: NoteCreate, session: SessionDep):
 
 
 # delete a note
-@app.delete("/notes/{note_id}", status_code=status.HTTP_200_OK)
-async def delete_note(note_id: Annotated[int, Path(ge=1)]) -> NoteDB:
-    if not note_id in database_dummy:
+@app.delete("/notes/{note_id}", status_code=status.HTTP_200_OK, response_model=NotePublic)
+async def delete_note(note_id: Annotated[int, Path(ge=1)], session: SessionDep):
+    note_db = session.get(Note, note_id)
+    if not note_db:
         raise HTTPException(status_code=404, detail="note doesn't existed")
-    deleted_note = database_dummy[note_id]
-    del database_dummy[note_id]
+    deleted_note = Note.model_validate(note_db)
+    session.delete(note_db)
+    session.commit()
     return deleted_note
 
 
 # edit a note
-@app.patch("/notes/{note_id}", status_code=status.HTTP_200_OK)
-async def edit_note(note_id: Annotated[int, Path(ge=1)], note: Note) -> NoteDB:
-    if not note_id in database_dummy:
+@app.patch("/notes/{note_id}", status_code=status.HTTP_200_OK, response_model=NotePublic)
+async def edit_note(note_id: Annotated[int, Path(ge=1)], note: NoteUpdate, session: SessionDep):
+    note_db = session.get(Note, note_id)
+    if not note_db:
         raise HTTPException(status_code=404, detail="note doesn't existed")
-    stored_note = database_dummy[note_id]
     update_data = note.model_dump(exclude_unset=True)
-    updated_note = stored_note.model_copy(update=update_data)
-    updated_note.last_edited = datetime.now()
-    database_dummy[note_id] = updated_note
-    return updated_note
+    update_data["last_edited"] = datetime.now()
+    note_db.sqlmodel_update(update_data)
+    session.add(note_db)
+    session.commit()
+    session.refresh(note_db)
+    return note_db
 
 
 def get_priority_tag(note: Note):

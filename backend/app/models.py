@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlmodel import Field, SQLModel
 
@@ -10,11 +10,13 @@ class NoteBase(SQLModel):
     pinned: bool = Field(default=False, index=True)
     archived: bool = Field(default=False, index=True)
 
+
 # this one stored in database
 class Note(NoteBase, table=True):
-    note_id: int = Field(ge=1, primary_key=True)
-    last_edited: datetime = Field(default_factory=lambda: datetime.now(), index=True)
-    date_created: datetime = Field(default_factory=lambda: datetime.now())
+    note_id: int | None = Field(default=None, ge=1, primary_key=True)
+    last_edited: datetime = Field(default_factory=lambda: datetime.now(UTC), index=True)
+    date_created: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
 
 # this one send to client
 class NotePublic(NoteBase):
@@ -22,9 +24,11 @@ class NotePublic(NoteBase):
     last_edited: datetime
     date_created: datetime
 
+
 # this one receive from client to create note
 class NoteCreate(NoteBase):
     pass
+
 
 # this one revieve from client to update note
 class NoteUpdate(SQLModel):
