@@ -1,5 +1,5 @@
 // url to fetch
-const urlBase = "http://localhost:8000/";
+const urlBase = "/";
 const urlNotes = urlBase + "notes/";
 
 let allNotes = [];

@@ -112,18 +112,30 @@ def filtering_notes(session: SessionDep, option: dict[str, bool | None]) -> list
 
     statement = select(Note).where(
         or_(
+            # this filter only pinned
             and_(
                 Note.pinned == True,
+                Note.archived == False,
                 not option["hide_pinned"]
             ),
+            # this filter only archived
             and_(
                 Note.archived == True,
+                Note.pinned == False,
                 not option["hide_archived"]
             ),
+            # this filter only regular
             and_(
                 Note.pinned == False,
                 Note.archived == False,
                 not option["hide_regular"]
+            ),
+            # this filter both pinned and archived
+            and_(
+                Note.pinned == True,
+                Note.archived == True,
+                not option["hide_pinned"],
+                not option["hide_archived"]
             )
         )
     )
